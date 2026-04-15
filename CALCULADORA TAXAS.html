@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora com Taxas</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .calculadora {
+      display: inline-block;
+      padding: 20px;
+      border: 1px solid black;
+    }
+
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 5px;
+      width: 180px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 5px 10px;
+    }
+
+    #resultado {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="calculadora">
+  <h3>Calculadora com Taxas</h3>
+
+  <input type="number" id="valor" placeholder="Valor">
+  <input type="number" id="taxa" placeholder="Taxa (%)">
+
+  <div>
+    <button onclick="somarTaxa()">+ Taxa</button>
+    <button onclick="subtrairTaxa()">- Taxa</button>
+    <button onclick="aplicarTaxa()">Aplicar Taxa</button>
+  </div>
+
+  <div id="resultado">Resultado: </div>
+</div>
+
+<script>
+  function obterValores() {
+    let valor = parseFloat(document.getElementById("valor").value);
+    let taxa = parseFloat(document.getElementById("taxa").value);
+
+    if (isNaN(valor) || isNaN(taxa)) {
+      document.getElementById("resultado").innerText = "Digite valores válidos";
+      return null;
+    }
+
+    return { valor, taxa };
+  }
+
+  function somarTaxa() {
+    let dados = obterValores();
+    if (!dados) return;
+
+    let resultado = dados.valor + (dados.valor * dados.taxa / 100);
+    document.getElementById("resultado").innerText = "Resultado: " + resultado.toFixed(2);
+  }
+
+  function subtrairTaxa() {
+    let dados = obterValores();
+    if (!dados) return;
+
+    let resultado = dados.valor - (dados.valor * dados.taxa / 100);
+    document.getElementById("resultado").innerText = "Resultado: " + resultado.toFixed(2);
+  }
+
+  function aplicarTaxa() {
+    let dados = obterValores();
+    if (!dados) return;
+
+    let resultado = (dados.valor * dados.taxa) / 100;
+    document.getElementById("resultado").innerText = "Resultado: " + resultado.toFixed(2);
+  }
+</script>
+
+</body>
+</html>

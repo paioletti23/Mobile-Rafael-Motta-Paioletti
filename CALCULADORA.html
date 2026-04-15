@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Simples</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    .calculadora {
+      display: inline-block;
+      padding: 20px;
+      border: 1px solid black;
+    }
+
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 5px;
+      width: 150px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 5px 10px;
+    }
+
+    #resultado {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="calculadora">
+  <h3>Calculadora</h3>
+
+  <input type="number" id="num1" placeholder="1º número">
+  <input type="number" id="num2" placeholder="2º número">
+
+  <div>
+    <button onclick="calcular('+')">+</button>
+    <button onclick="calcular('-')">-</button>
+    <button onclick="calcular('*')">*</button>
+    <button onclick="calcular('/')">/</button>
+  </div>
+
+  <div id="resultado">Resultado: </div>
+</div>
+
+<script>
+  function calcular(op) {
+    let n1 = parseFloat(document.getElementById("num1").value);
+    let n2 = parseFloat(document.getElementById("num2").value);
+    let res;
+
+    if (isNaN(n1) || isNaN(n2)) {
+      document.getElementById("resultado").innerText = "Digite números válidos";
+      return;
+    }
+
+    if (op === '+') res = n1 + n2;
+    if (op === '-') res = n1 - n2;
+    if (op === '*') res = n1 * n2;
+    if (op === '/') res = n2 != 0 ? n1 / n2 : "Erro";
+
+    document.getElementById("resultado").innerText = "Resultado: " + res;
+  }
+</script>
+
+</body>
+</html>
