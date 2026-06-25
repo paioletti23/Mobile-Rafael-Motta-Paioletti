@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="campos">
+    <input type="text" class="item"><br>
+    <input type="text" class="item"><br>
+    <input type="text" class="item"><br>
+    <input type="text" class="item"><br>
+    <input type="text" class="item"><br>
+    <input type="text" class="item"><br>
+    <input type="text" class="item"><br>
+    <input type="text" class="item"><br>
+    <input type="text" class="item"><br>
+    <input type="text" class="item"><br>
+</div>
+
+<button onclick="adicionar()">Adicionar</button>
+
+<ol id="lista"></ol>
+
+<script>
+function adicionar() {
+
+    let campos = document.getElementsByClassName("item");
+    let lista = document.getElementById("lista");
+
+    lista.innerHTML = "";
+
+    for(let i = 0; i < campos.length; i++) {
+
+        if(campos[i].value != "") {
+            let li = document.createElement("li");
+            li.innerHTML = campos[i].value;
+            lista.appendChild(li);
+        }
+
+        campos[i].value = "";
+    }
+}
+</script>
+
+</body>
+</html>

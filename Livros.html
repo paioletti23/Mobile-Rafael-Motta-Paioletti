@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.azul {
+    background-color: rgb(115, 206, 236);
+}
+
+.verde {
+    background-color: rgb(127, 245, 127);
+}
+
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+    padding: 5px;
+}
+</style>
+</head>
+<body>
+<center>
+<table>
+<tr>
+        <th>Livro</th>
+        <th>Paginas</th>
+</tr>
+ <tr>
+    <td>Dom Casmurro</td>
+    <td>256</td>
+</tr>
+<tr>
+    <td>O Pequeno Príncipe</td>
+    <td>96</td>
+</tr>
+<tr>
+    <td>Harry Potter e a Pedra Filosofal</td>
+    <td>264</td>
+</tr>
+<tr>
+    <td>Harry Potter e a Câmara Secreta</td>
+    <td>224</td>
+</tr>
+<tr>
+    <td>O Senhor dos Anéis: A Sociedade do Anel</td>
+    <td>576</td>
+</tr>
+<tr>
+    <td>O Hobbit</td>
+    <td>336</td>
+</tr>
+<tr>
+    <td>Percy Jackson e o Ladrão de Raios</td>
+    <td>400</td>
+</tr>
+<tr>
+    <td>Jogos Vorazes</td>
+    <td>400</td>
+</tr>
+<tr>
+    <td>1984</td>
+    <td>416</td>
+</tr>
+<tr>
+    <td>Forrest Gump</td>
+    <td>240</td>
+</tr>
+</table>
+</center>
+<script>
+let colunas = document.getElementsByTagName("th");
+
+colunas[0].onclick = function() {
+    let linhas = document.getElementsByTagName("tr");
+
+    for(let i = 1; i < linhas.length; i++) {
+        linhas[i].cells[0].className = "azul";
+        linhas[i].cells[1].className = "";
+    }
+};
+
+colunas[1].onclick = function() {
+    let linhas = document.getElementsByTagName("tr");
+
+    for(let i = 1; i < linhas.length; i++) {
+        linhas[i].cells[1].className = "verde";
+        linhas[i].cells[0].className = "";
+    }
+};
+</script>
+
+</body>
+</html>

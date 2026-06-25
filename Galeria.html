@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pequena {
+    width: 50px;
+    height: 50px;
+}
+
+.media {
+    width: 100px;
+    height: 100px;
+}
+
+.grande {
+    width: 150px;
+    height: 150px;
+}
+</style>
+</head>
+<body>
+
+<h2>Galeria de Imagens</h2>
+
+<button onclick="zoomMais()">+</button>
+<button onclick="zoomMenos()">-</button>
+
+<br><br>
+<center>
+<img src="https://static.wikia.nocookie.net/famosos/images/d/d6/Neymar_-_Official_Portrait_FWC26_cropped.png/revision/latest?cb=20260614023953&path-prefix=pt-br" class="media foto">
+<img src="https://conteudo.imguol.com.br/c/parceiros/86/2022/12/19/mundo-da-f1-e-motogp-se-rende-a-messi-e-ao-tri-da-argentina-1671456183923_v2_450x600.jpg" class="media foto">
+<img src="https://f.i.uol.com.br/fotografia/2026/06/23/17822348586a3abeea17031_1782234858_3x2_rt.jpg" class="media foto">
+</center>
+<script>
+
+function zoomMais() {
+    let fotos = document.getElementsByClassName("foto");
+
+    for(let i = 0; i < fotos.length; i++) {
+
+        if(fotos[i].classList.contains("pequena")) {
+            fotos[i].className = "media foto";
+        }
+        else if(fotos[i].classList.contains("media")) {
+            fotos[i].className = "grande foto";
+        }
+    }
+}
+
+function zoomMenos() {
+    let fotos = document.getElementsByClassName("foto");
+
+    for(let i = 0; i < fotos.length; i++) {
+
+        if(fotos[i].classList.contains("grande")) {
+            fotos[i].className = "media foto";
+        }
+        else if(fotos[i].classList.contains("media")) {
+            fotos[i].className = "pequena foto";
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
